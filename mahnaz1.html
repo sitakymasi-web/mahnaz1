@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی آموزشی علوم پایه ششم - حس و حرکت</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #23a6d5, #23d5ab, #ee7752, #e73c7e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 { color: #2c3e50; margin-bottom: 10px; font-size: 1.8rem; }
+        p { color: #546e7a; line-height: 1.6; }
+
+        /* Designer Name Style */
+        .designer-name {
+            font-size: 0.9rem;
+            color: #78909c;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Buttons */
+        .btn {
+            background: #23a6d5;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(35, 166, 213, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(35, 166, 213, 0.4);
+        }
+
+        .btn:active { transform: translateY(0); }
+
+        /* Study Screen */
+        .study-content {
+            text-align: right;
+            background: #f0f7fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* Game Elements */
+        .progress-text {
+            font-weight: bold;
+            color: #78909c;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .question-box {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #263238;
+            margin-bottom: 25px;
+            min-height: 60px;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #cfd8dc;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.2s;
+            text-align: right;
+        }
+
+        .option-btn:hover { border-color: #23a6d5; background: #f1f8ff; }
+
+        .option-btn.correct {
+            background-color: #c8e6c9 !important;
+            border-color: #4caf50 !important;
+            color: #2e7d32;
+        }
+
+        .option-btn.wrong {
+            background-color: #ffcdd2 !important;
+            border-color: #f44336 !important;
+            color: #c62828;
+        }
+
+        .disabled { pointer-events: none; }
+
+        #next-question-btn {
+            margin-top: 20px;
+            background: #ff9800;
+        }
+
+        /* Results Table */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .results-table th, .results-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .results-table th { background: #f5f5f5; }
+        .status-correct { color: green; font-weight: bold; }
+        .status-wrong { color: red; font-weight: bold; }
+
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #23a6d5;
+            margin: 20px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.4rem; }
+            .question-box { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 1. Start Screen -->
+        <div id="start-screen">
+            <h1>🧪 دنیای علوم ششم <br> (درس: حس و حرکت)</h1 >
+            <p>آماده‌ای تا با یادگیری هیجان‌انگیز درباره سیستم عصبی و حس‌ها، دانشمند کوچولو شوی؟</p>
+            <button class="btn" onclick="showStudy()">شروع یادگیری</button>
+            <div class="designer-name">طراح: مهناز کیماسی</div>
+        </div >
+
+        <!-- 2. Study Screen -->
+        <div id="study-screen" class="hidden">
+            <h1>📚 بخش یادگیری</h1>
+            <div class="study-content">
+                <p>📌 <b>نکات کلیدی درس:</b></p>
+                <ul>
+                    <li><b>مرکز فرماندهی:</b> مغز، مرکز اصلی کنترل تمام کارهای بدن است.</li>
+                    <li><b>اعصاب:</b> پیام‌ها از طریق اعصاب از بدن به مغز و از مغز به بدن منتقل می‌شوند.</li>
+                    <li><b>حس‌ها:</b> چشم (بینایی)، گوش (شنوایی)، بینی (بویایی)، زبان (چشایی) و پوست (لامسه).</li>
+                    <li><b>واکنش‌ها:</b> برخی واکنش‌ها سریع و ناخودآگاه هستند (مثل برداشتن دست از روی جسم داغ).</li>
+                </ul>
+            </div>
+            <button class="btn" onclick="startGame()">من آماده‌ام! برویم سراغ بازی</button>
+        </div >
+
+        <!-- 3. Game Screen -->
+        <div id="game-screen" class="hidden">
+            <span class="progress-text" id="progress-text">سوال ۱ از ۱۰</span>
+            <div class="question-box" id="question-text">در حال بارگذاری سوال...</div>
+            <div class="options-container" id="options-container">
+                <!-- Options will be injected here -->
+            </div>
+            <button id="next-question-btn" class="btn hidden" onclick="nextQuestion()">سوال بعدی ➔</button>
+        </div >
+
+        <!-- 4. Result Screen -->
+        <div id="result-screen" class="hidden">
+            <h1>🏆 نتیجه نهایی</h1>
+            <div class="score-display" id="score-display">۰ از ۱۰</div>
+            <p>تحلیل پاسخ‌های شما:</p>
+            <div style="overflow-x: auto;">
+                <table class="results-table" id="results-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>سوال</th>
+                            <th>پاسخ شما</th>
+                            <th>پاسخ صحیح</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body"></tbody>
+                </table>
+            </div>
+            <button class="btn" onclick="location.reload()">دوباره بازی کن 🔄</button>
+        </div >
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "کدام عضو به عنوان مرکز فرماندهی بدن شناخته می‌شود؟",
+                options: ["قلب", "مغز", "معده", "ریه"],
+                correct: 1
+            },
+            {
+                q: "پیام‌های حسی چگونه به مغز منتقل می‌شوند؟",
+                options: ["از طریق خون", "از طریق استخوان‌ها", "از طریق اعصاب", "از طریق عضلات"],
+                correct: 2
+            },
+            {
+                q: "حس شنوایی مربوط به کدام عضو است؟",
+                options: ["چشم", "بینی", "زبان", "گوش"],
+                correct: 3
+            },
+            {
+                q: "وقتی دست شما به جسم داغ برخورد می‌کند، واکنش شما چگونه است؟",
+                options: ["آرام و فکر شده", "سریع و ناخودآگاه", "هیچ واکنشی ندارد", "فقط با چشم می‌بینید"],
+                correct: 1
+            },
+            {
+                q: "کدام حس مربوط به پوست است؟",
+                options: ["بویایی", "لامسه", "چشایی", "بینایی"],
+                correct: 1
+            },
+            {
+                q: "مرکز کنترل تعادل در بدن کجاست؟",
+                options: ["مغز", "ستون فقرات", "پاها", "قلب"],
+                correct: 0
+            },
+            {
+                q: "کدام عضو برای حس چشایی استفاده می‌شود؟",
+                options: ["بینی", "گوش", "زبان", "چشم"],
+                correct: 2
+            },
+            {
+                q: "در سیستم عصبی، پیام‌ها از مغز به بدن می‌روند تا چه چیزی را کنترل کنند؟",
+                options: ["فقط رنگ‌ها را", "فقط صداها را", "حرکات و فعالیت‌ها را", "هیچ چیز را"],
+                correct: 2
+            },
+            {
+                q: "بخش اصلی سیستم عصبی شامل کدام دو بخش است؟",
+                options: ["مغز و نخاع", "قلب و ریه", "معده و روده", "دست و پا"],
+                correct: 0
+            },
+            {
+                q: "بینایی و شنوایی هر دو جزو چه نوع حسی هستند؟",
+                options: ["حس‌های بدنی", "حس‌های خارجی", "حس‌های درونی", "هیچکدام"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+        let questionAnswered = false;
+
+        function showStudy() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('study-screen').classList.remove('hidden');
+        }
+
+        function startGame() {
+            document.getElementById('study-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            questionAnswered = false;
+            const qData = questions[currentQuestionIndex];
+            
+            document.getElementById('progress-text').innerText = `سوال ${currentQuestionIndex + 1} از ${questions.length}`;
+            document.getElementById('question-text').innerText = qData.q;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            qData.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = option;
+                btn.onclick = () => checkAnswer(index, btn);
+                container.appendChild(btn);
+            });
+
+            document.getElementById('next-question-btn').classList.add('hidden');
+        }
+
+        function checkAnswer(selectedIndex, clickedBtn) {
+            if (questionAnswered) return;
+            questionAnswered = true;
+
+            const qData = questions[currentQuestionIndex];
+            const allButtons = document.querySelectorAll('.option-btn');
+            
+            userAnswers.push({
+                question: qData.q,
+                selected: qData.options[selectedIndex],
+                correct: qData.options[qData.correct],
+                isRight: selectedIndex === qData.correct
+            });
+
+            if (selectedIndex === qData.correct) {
+                clickedBtn.classList.add('correct');
+                score++;
+            } else {
+                clickedBtn.classList.add('wrong');
+                allButtons[qData.correct].classList.add('correct');
+            }
+
+            allButtons.forEach(btn => btn.classList.add('disabled'));
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            document.getElementById('score-display').innerText = `${score} از ${questions.length}`;
+
+            const tbody = document.getElementById('results-body');
+            tbody.innerHTML = '';
+
+            userAnswers.forEach((ans, idx) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${idx + 1}</td>
+                    <td style="text-align:right">${ans.question}</td>
+                    <td class="${ans.isRight ? 'status-correct' : 'status-wrong'}">${ans.selected}</td>
+                    <td class="status-correct">${ans.correct}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>
